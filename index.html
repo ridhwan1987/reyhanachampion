@@ -332,14 +332,14 @@ const MATH_TEACH = {
     emoji: '📝',
     color: '#0d9488',
     bg: '#f0fdf4',
-    tip: '💡 Read ALL 4 options before picking. Even if A looks right — always check B, C, D!',
+    tip: '💡 Read ALL 4 options before picking. Work it out first, then find your answer in the options.',
     concepts: [
-      { icon: '🔢', label: 'Place Value', text: 'Thousands > Hundreds > Tens > Ones. To round, look at the NEXT digit — 5 or more means round UP.' },
-      { icon: '⏰', label: 'Time Problems', text: 'Add hours and minutes separately. If minutes go over 60, carry 1 hour. E.g. 2:45 + 1h 30min → 3:45 + 30min = 4:15pm.' },
-      { icon: '🍕', label: 'Fractions', text: 'To compare fractions, use the same denominator. ½ > ⅜ because 4/8 > 3/8. To find a fraction of a number: divide by bottom, multiply by top.' },
-      { icon: '📐', label: 'Shapes & Perimeter', text: 'Perimeter = add ALL sides. For a square: 4 × side. For a rectangle: 2 × (length + width).' },
+      { icon: '🔢', label: 'Numbers to 100 000', text: 'Ten thousands > thousands > hundreds > tens > ones. To round, look at the NEXT digit — 5 or more means round UP. ≈ means "about".' },
+      { icon: '🧩', label: 'Factors & Multiples', text: 'Factors of 12: 1, 2, 3, 4, 6, 12 (they divide 12 exactly). Multiples of 4: 4, 8, 12, 16 ... Common multiple of 4 and 6: 12, 24 ...' },
+      { icon: '🍕', label: 'Fractions', text: 'Mixed ↔ improper: 2 3/5 = 13/5. To add or subtract, make the denominators the same first: 1/4 = 2/8. Fraction of a set: 2/5 of 35 → 35 ÷ 5 × 2 = 14.' },
+      { icon: '🔟', label: 'Decimals', text: 'Tenths, hundredths, thousandths: 2.143 → 1 tenth, 4 hundredths, 3 thousandths. Line up the decimal points to add or subtract.' },
     ],
-    example: { q: 'Square with side 9cm — perimeter?', steps: ['Perimeter = 4 × side', '= 4 × 9cm = 36cm ✓'] }
+    example: { q: 'What is 3/8 + 1/4?', steps: ['Make the denominators the same: 1/4 = 2/8', '3/8 + 2/8 = 5/8 ✓'] }
   },
   'Section B: Short Answer': {
     title: 'Section B: Short Answer',
@@ -348,12 +348,12 @@ const MATH_TEACH = {
     bg: '#f0fdf4',
     tip: '💡 Just type the NUMBER — the unit is already shown next to the box for you!',
     concepts: [
-      { icon: '🔢', label: 'Read Carefully', text: 'Check what the question asks for. Is it a number, a fraction, or a time? Type only the number part — the unit is shown for you.' },
-      { icon: '📐', label: 'Area vs Perimeter', text: 'Area = length × width (answer in cm² or m²). Perimeter = sum of all sides (answer in cm or m). They are different!' },
-      { icon: '💰', label: 'Money', text: 'For money answers, the $ sign is already shown. Just type the number — e.g. type 6.55, not $6.55.' },
-      { icon: '✅', label: 'Check Your Work', text: 'After calculating, ask yourself: does this answer make sense? A class can\'t have 500 students, and a pencil can\'t cost $999.' },
+      { icon: '🔢', label: 'Missing Numbers', text: 'For fraction questions like "2 3/4 = ?/4", type only the missing number (11).' },
+      { icon: '📐', label: 'Area & Perimeter', text: 'Area = length × width (cm²). Perimeter = all sides added (cm). Missing side: width = area ÷ length, or (perimeter ÷ 2) − length. Square side from area: 64 cm² → 8 cm.' },
+      { icon: '📏', label: 'Angles & Shapes', text: 'Right angle = 90°. A rectangle has 4 right angles and opposite sides equal. A square has 4 lines of symmetry. Nets: cube = 6 squares.' },
+      { icon: '✅', label: 'Check Your Work', text: 'Does the answer make sense? Divide to check a multiplication. Round to estimate first.' },
     ],
-    example: { q: 'Rectangle 12cm × 7cm — area?', steps: ['Area = length × width', '= 12 × 7 = 84', 'Type 84 (the cm² is shown for you!)'] }
+    example: { q: 'A rectangle has an area of 42 cm² and a width of 6 cm. Find its length.', steps: ['Area = length × width', 'Length = 42 ÷ 6 = 7', 'Type 7 (the cm is shown for you!)'] }
   },
   'Section C: Word Problems': {
     title: 'Section C: Word Problems',
@@ -362,12 +362,12 @@ const MATH_TEACH = {
     bg: '#f0fdf4',
     tip: '💡 Read the question TWICE. Circle the key numbers and underline what is being asked.',
     concepts: [
-      { icon: '📋', label: 'Step by Step', text: 'Break every word problem into small steps. Do ONE calculation at a time. Never try to do everything in your head at once.' },
-      { icon: '🔍', label: 'Find the Question', text: 'Before calculating, ask: "What number does the question want?" Look for words like total, left, each, altogether, how many, how much.' },
-      { icon: '💰', label: 'Money Answers', text: 'If the answer is money, just type the number (e.g. 26.40). The $ is already shown next to the box.' },
-      { icon: '✅', label: 'Does It Make Sense?', text: 'If 48 apples are split into 6 boxes, each box can\'t have MORE than 48. Always sanity-check your answer!' },
+      { icon: '📋', label: 'Step by Step', text: 'Break every word problem into small steps. Do ONE calculation at a time and write it down.' },
+      { icon: '📦', label: 'Units Method', text: 'If Ali has 4 times as many as Ben: Ben = 1 unit, Ali = 4 units, total = 5 units. Find 1 unit first.' },
+      { icon: '🔙', label: 'Work Backwards', text: 'If you know the END amount, undo each step in reverse: add back what was spent, multiply back what was divided.' },
+      { icon: '🐔', label: 'Guess and Check', text: 'Chickens and rabbits: assume ALL are chickens, find the extra legs, then divide by the difference (2 legs).' },
     ],
-    example: { q: 'A box has 6 rows of 8 apples. How many altogether?', steps: ['Step 1: 6 rows × 8 apples each', '= 6 × 8 = 48 apples ✓'] }
+    example: { q: 'Ali and Ben have 1 250 stamps. Ali has 4 times as many as Ben. How many does Ali have?', steps: ['Ben = 1 unit, Ali = 4 units → 5 units = 1250', '1 unit = 250', 'Ali = 4 × 250 = 1000 ✓'] }
   }
 };
 
@@ -781,6 +781,8 @@ function getSkill(q) {
         const tag = q.tag;
         if (tag === 'numbers') return 'numbers';
         if (tag === 'fractions') return 'fractions';
+        if (tag === 'decimals') return 'decimals';
+        if (tag === 'data') return 'data';
         if (tag === 'time') return 'time';
         if (tag === 'measurement') return 'measurement';
         if (tag === 'money') return 'money';
@@ -830,6 +832,8 @@ function getSkillFromKey(key, subject) {
     // Handle granular math skills from new tag-based mapping
     if (key === 'numbers') return 'numbers';
     if (key === 'fractions') return 'fractions';
+    if (key === 'decimals') return 'decimals';
+    if (key === 'data') return 'data';
     if (key === 'time') return 'time';
     if (key === 'measurement') return 'measurement';
     if (key === 'money') return 'money';
@@ -998,6 +1002,13 @@ function addReward(subject, mode, breakdown) {
 function getFirebaseUrl() {
   return (localStorage.getItem(RC_PREFIX + 'firebase_url') || '').trim();
 }
+function textAnsMatch(user, ans) {
+  const u = String(user == null ? '' : user).trim().toLowerCase().replace(/[\s,$]/g, '');
+  const a = String(ans).toLowerCase().replace(/[\s,$]/g, '');
+  const nu = parseFloat(u), na = parseFloat(a);
+  return (!isNaN(nu) && !isNaN(na)) ? nu === na : u === a;
+}
+
 async function syncToFirebase() {
   const url = getFirebaseUrl();
   if (!url) return;
@@ -1917,10 +1928,7 @@ function QuizScreen({ subject, onDone, onBack, difficulty, malayHintCountRef, pr
 
   function checkTextAnswer() {
     if (!inputVal.trim() || selected !== null) return;
-    const userVal = inputVal.trim().toLowerCase().replace(/\s/g, '');
-    const ansVal = String(q.ans).toLowerCase().replace(/\s/g, '');
-    const numUser = parseFloat(userVal), numAns = parseFloat(ansVal);
-    const correct = (!isNaN(numUser) && !isNaN(numAns)) ? numUser === numAns : userVal === ansVal;
+    const correct = textAnsMatch(inputVal, q.ans);
     setSel(inputVal.trim());
     answersRef.current = [...answersRef.current, { q, chosen: inputVal.trim(), correct, hintUsed: showHint, revealUsed: showMalayEng }];
     speakEncouragement(correct);
@@ -1979,7 +1987,7 @@ function QuizScreen({ subject, onDone, onBack, difficulty, malayHintCountRef, pr
   const pct = (idx / questions.length) * 100;
   const isCorrect = q.opts
     ? (selected === q.ans || (typeof q.ans === 'number' && q.opts[q.ans] === selected))
-    : (selected !== null && selected.toLowerCase() === String(q.ans).toLowerCase());
+    : (selected !== null && textAnsMatch(selected, q.ans));
 
   // Display label for text answers (e.g. "$ 26.40" or "7 cm")
   const answerDisplay = q.unitPre ? `${q.unitPre}${q.ans}` : q.unit ? `${q.ans} ${q.unit}` : q.ans;
@@ -2360,10 +2368,7 @@ function DrillScreen({ subject, topic, onDone, onBack, onHome, isLC }) {
 
   function checkTextAnswer() {
     if (!inputVal.trim() || selected !== null) return;
-    const userVal = inputVal.trim().toLowerCase().replace(/\s/g, '');
-    const ansVal = String(q.ans).toLowerCase().replace(/\s/g, '');
-    const numUser = parseFloat(userVal), numAns = parseFloat(ansVal);
-    const correct = (!isNaN(numUser) && !isNaN(numAns)) ? numUser === numAns : userVal === ansVal;
+    const correct = textAnsMatch(inputVal, q.ans);
     setSel(inputVal.trim());
     speakEncouragement(correct);
 
@@ -2531,7 +2536,7 @@ function DrillScreen({ subject, topic, onDone, onBack, onHome, isLC }) {
           const drillAnsDisplay = q.unitPre ? `${q.unitPre}${q.ans}` : q.unit ? `${q.ans} ${q.unit}` : q.ans;
           const isRight = q.opts
             ? (selected === q.ans || (typeof q.ans === 'number' && q.opts[q.ans] === selected))
-            : (selected.toLowerCase().replace(/\s/g,'') === String(q.ans).toLowerCase().replace(/\s/g,''));
+            : textAnsMatch(selected, q.ans);
           return (
             <div className={`rounded-xl p-4 pop ${isRight ? 'bg-green-50 border border-green-200' : 'bg-red-50 border border-red-200'}`}>
               <p className="font-semibold mb-1 text-sm">{isRight ? '✅ Correct!' : `❌ Answer: ${drillAnsDisplay}`}</p>
