@@ -153,60 +153,60 @@ const ENGLISH_TEACH = {
 };
 
 const SCIENCE_TEACH = {
-  'Diversity of Living Things': {
-    title: 'Diversity of Living Things', emoji: '🌿', color: '#dc2626', bg: '#fef2f2',
-    tip: '💡 Remember the key groups: mammals, birds, reptiles, amphibians, fish, insects.',
+  'Plant Parts & Functions': {
+    title: 'Plant Parts & Functions', emoji: '🌱', color: '#dc2626', bg: '#fef2f2',
+    tip: '💡 Leaf = makes food (needs light). Stem = holds plant up + carries water & food. Root = takes in water & mineral salts + holds plant in soil.',
     concepts: [
-      { icon: '🦎', label: 'Animal Groups', text: 'Mammals: warm-blooded, give birth (live young), feed with milk. Birds: feathers, lay eggs, wings. Reptiles: scales, cold-blooded. Amphibians: land + water (frogs). Fish: gills, scales.' },
-      { icon: '🦋', label: 'Insects', text: '6 legs + 3 body parts (head, thorax, abdomen). Examples: butterfly, ant, bee, grasshopper. Spiders have 8 legs — NOT insects!' },
-      { icon: '🌱', label: 'Photosynthesis', text: 'Plants make food using: sunlight + water + carbon dioxide (CO₂) → glucose + oxygen.' },
-      { icon: '🍖', label: 'Food Types', text: 'Herbivore = eats only plants. Carnivore = eats only meat. Omnivore = eats both.' },
+      { icon: '🍃', label: 'Leaf', text: 'Makes food for the plant. It needs light to do this. Flat, broad leaves trap more light.' },
+      { icon: '🌿', label: 'Stem', text: 'Holds the plant upright and holds the leaves up to the light. Carries water from the roots to the leaves, and food from the leaves to other parts.' },
+      { icon: '🥕', label: 'Root', text: 'Takes in water and mineral salts from the soil. Holds the plant firmly in the soil. Some roots store food (carrot, sweet potato, tapioca).' },
+      { icon: '🧪', label: 'Fair Test', text: 'Change only ONE thing (e.g. amount of light). Keep everything else the same (type of plant, water, pot, soil).' },
     ],
-    example: { q: 'Which animal is a mammal — Eagle, Lizard, Dolphin, or Frog?', steps: ['Mammal = warm-blooded, gives birth, feeds milk', 'Eagle = bird. Lizard = reptile. Frog = amphibian.', 'Dolphin = breathes air, feeds milk to young → Mammal ✓'] }
+    example: { q: 'A white flower is put in red water. The petals turn red. Why?', steps: ['The red water entered the stalk', 'It travelled up the stem to the petals', 'The stem carries water to other parts of the plant ✓'] }
   },
-  'Materials': {
-    title: 'Materials', emoji: '🧪', color: '#dc2626', bg: '#fef2f2',
-    tip: '💡 Match the property to the USE. Why is that material chosen? What property does it need?',
+  'Digestive System': {
+    title: 'Digestive System', emoji: '🍎', color: '#dc2626', bg: '#fef2f2',
+    tip: '💡 Food path: Mouth → Gullet → Stomach → Small intestine → Large intestine. Digestion happens in the mouth, stomach and small intestine.',
     concepts: [
-      { icon: '🔥', label: 'Heat Conductors & Insulators', text: 'Conductors let heat pass through: metals (copper, iron). Insulators block heat: rubber, plastic, wood.' },
-      { icon: '💧', label: 'Waterproof vs Absorbent', text: 'Waterproof: repels water (plastic, rubber). Absorbent: soaks up water (cloth, sponge, paper).' },
-      { icon: '👓', label: 'Transparency', text: 'Transparent: you can see through completely (glass, clear plastic). Opaque: you cannot see through (wood, metal).' },
-      { icon: '🤸', label: 'Flexibility & Hardness', text: 'Flexible: bends without breaking (rubber). Hard: resists scratching (metal, glass).' },
+      { icon: '😋', label: 'Mouth', text: 'Digestion begins. Teeth break food into smaller pieces. Saliva (a digestive juice) starts digestion.' },
+      { icon: '⬇️', label: 'Gullet & Stomach', text: 'Gullet carries food to the stomach — NO digestion there. Stomach churns food and mixes it with digestive juices.' },
+      { icon: '🌀', label: 'Intestines', text: 'Small intestine: digestion is completed and digested food is absorbed into the blood. Large intestine: water is absorbed from undigested food.' },
+      { icon: '🫀', label: 'Body Systems', text: 'Digestive – breaks down food. Respiratory – breathing. Circulatory – carries blood around the body. Skeletal – shape, support, protection. Muscular – works with bones to move.' },
     ],
-    example: { q: 'Why is a saucepan handle made of plastic?', steps: ['The pan gets hot when cooking', 'We need the handle to stay cool so we don\'t burn', 'Plastic is a poor conductor (insulator) of heat → correct choice ✓'] }
+    example: { q: 'Where is digested food absorbed into the blood?', steps: ['Digestion is completed in the small intestine', 'Only digested food can be absorbed', 'Small intestine ✓'] }
   },
-  'Magnets': {
-    title: 'Magnets', emoji: '🧲', color: '#dc2626', bg: '#fef2f2',
-    tip: '💡 Magnetic materials: iron, steel, nickel, cobalt. NOT gold, aluminium, copper, plastic, wood.',
+  'Matter': {
+    title: 'Matter', emoji: '🧊', color: '#dc2626', bg: '#fef2f2',
+    tip: '💡 Matter = anything that has MASS and OCCUPIES SPACE. Light, heat, sound and shadows are NOT matter.',
     concepts: [
-      { icon: '🔴🔵', label: 'Poles', text: 'Every magnet has N (north) and S (south) poles. Like poles REPEL. Unlike poles ATTRACT. N+N → push away. N+S → pull together.' },
-      { icon: '💪', label: 'Strength', text: 'Magnets are STRONGEST at their poles (ends). Weakest in the middle.' },
-      { icon: '🧲', label: 'Magnetic Materials', text: 'Magnetic: iron, steel, nickel, cobalt. NOT magnetic: copper, gold, aluminium, glass, plastic, wood.' },
-      { icon: '🌍', label: 'Compass', text: 'A compass works because Earth is like a giant magnet. The needle always points North.' },
+      { icon: '🧱', label: 'Solid', text: 'Definite shape AND definite volume. Cannot be compressed. (Sand is a solid — each grain keeps its shape.)' },
+      { icon: '💧', label: 'Liquid', text: 'Definite volume but NO definite shape — takes the shape of its container. Cannot be compressed.' },
+      { icon: '🎈', label: 'Gas', text: 'No definite shape, no definite volume — fills the whole container. CAN be compressed. Air has mass and occupies space.' },
+      { icon: '⚖️', label: 'Measuring', text: 'Mass: electronic balance (g, kg). Volume of liquid: measuring cylinder (ml = cm³). Read at eye level, bottom of the curved surface. Stone volume = rise in water level.' },
     ],
-    example: { q: 'Two N poles are brought together — what happens?', steps: ['Like poles → REPEL', 'N + N = same pole = like poles', 'They push each other away ✓'] }
+    example: { q: 'Water rises from 50 ml to 65 ml when a stone is put in. Volume of stone?', steps: ['The stone occupies space and pushes the water up', '65 − 50 = 15', 'Volume of stone = 15 cm³ ✓'] }
   },
-  'Life Cycles': {
-    title: 'Life Cycles', emoji: '🦋', color: '#dc2626', bg: '#fef2f2',
-    tip: '💡 Butterfly and housefly = COMPLETE metamorphosis (4 stages). Grasshopper = INCOMPLETE (3 stages, no pupa).',
+  'Light': {
+    title: 'Light', emoji: '💡', color: '#dc2626', bg: '#fef2f2',
+    tip: '💡 We see an object when light from it enters our eyes — either it gives out light or it reflects light.',
     concepts: [
-      { icon: '🦋', label: 'Complete Metamorphosis (4 stages)', text: 'Butterfly: Egg → Larva (caterpillar) → Pupa (chrysalis) → Adult. Also: housefly, mosquito, beetle.' },
-      { icon: '🦗', label: 'Incomplete Metamorphosis (3 stages)', text: 'Grasshopper: Egg → Nymph → Adult. No pupa stage! The nymph looks like a tiny adult.' },
-      { icon: '🐸', label: 'Frog Life Cycle', text: 'Frog: Egg → Tadpole → Froglet → Adult Frog. Tadpoles live in water and breathe with gills.' },
-      { icon: '🐔', label: 'Bird / Reptile', text: 'Birds and reptiles: Egg → Hatchling → Adult. Reptile eggs are on land; most birds incubate eggs.' },
+      { icon: '☀️', label: 'Light Sources', text: 'Give out their own light: Sun, stars, fire, lit candle, switched-on torch. The Moon and mirrors are NOT sources — they reflect light.' },
+      { icon: '➡️', label: 'Straight Lines', text: 'Light travels in straight lines. That is why we cannot see around corners.' },
+      { icon: '👤', label: 'Shadows', text: 'Formed when light is blocked. Blocks all light → dark shadow. Lets some light through → lighter shadow. Shadow is on the side away from the light.' },
+      { icon: '📏', label: 'Shadow Size', text: 'Object closer to the light → bigger shadow. Object closer to the screen → smaller, sharper shadow. Sun low (morning/evening) → long shadows; noon → short.' },
     ],
-    example: { q: 'Correct life cycle of a butterfly?', steps: ['Butterfly = complete metamorphosis', 'Egg → Caterpillar (Larva) → Pupa (Chrysalis) → Adult', 'Egg→Larva→Pupa→Adult ✓'] }
+    example: { q: 'Siti moves a toy closer to the torch. What happens to its shadow?', steps: ['The toy now blocks more of the spreading light', 'Closer to light source = bigger shadow', 'The shadow becomes bigger ✓'] }
   },
-  'Mixed Review': {
-    title: 'Mixed Review', emoji: '🔬', color: '#dc2626', bg: '#fef2f2',
-    tip: '💡 Mixed questions — take your time and think about each topic carefully.',
+  'Heat': {
+    title: 'Heat', emoji: '🔥', color: '#dc2626', bg: '#fef2f2',
+    tip: '💡 Heat is ENERGY. Temperature (°C) measures how hot something is. Heat flows from HOTTER to COLDER until both are the same temperature.',
     concepts: [
-      { icon: '🌱', label: 'Plants', text: 'Roots: absorb water & minerals, anchor plant. Stem: transports water. Leaves: photosynthesis. Flowers: reproduction.' },
-      { icon: '🫀', label: 'Human Body', text: 'Heart pumps blood. Lungs: breathe/exchange gases. Brain: controls body. Stomach: digests food.' },
-      { icon: '🍃', label: 'Food Web', text: 'Producers (plants) → Herbivores → Carnivores. Decomposers break down dead things (fungi, bacteria).' },
-      { icon: '💡', label: 'Key Facts', text: 'Photosynthesis uses CO₂ + water + sunlight. Respiration releases energy from food using oxygen.' },
+      { icon: '🌡️', label: 'Heat vs Temperature', text: 'Heat is a form of energy. Temperature is the degree of hotness, measured with a thermometer or datalogger in °C. Gain heat → temperature rises. Lose heat → temperature falls.' },
+      { icon: '↔️', label: 'Expand & Contract', text: 'Gain heat → expand (railway gaps, sagging cables, dented ping-pong ball pops out). Lose heat → contract. Heat can also change state (ice melts, water freezes).' },
+      { icon: '🍳', label: 'Conductors', text: 'Good conductors of heat: metals. Poor conductors: wood, plastic, rubber, air, cloth, styrofoam. Pots are metal; handles are plastic or wood.' },
+      { icon: '🧤', label: 'Keeping Warm / Cold', text: 'Poor conductors slow down heat flow: oven gloves, woollen clothes (trap air), styrofoam boxes.' },
     ],
-    example: { q: 'Which gas do plants take in during photosynthesis?', steps: ['Photosynthesis = plants making food', 'They take in CO₂ (carbon dioxide)', 'They release O₂ (oxygen) → answer: Carbon dioxide ✓'] }
+    example: { q: 'Why does a metal spoon in hot soup get hot faster than a wooden one?', steps: ['Heat flows from the hot soup into the spoon', 'Metal is a good conductor; wood is a poor conductor', 'Heat travels up the metal spoon faster ✓'] }
   },
   'Pemahaman Mendengar': {
     title: 'Pemahaman Mendengar', emoji: '🎧', color: '#ea580c', bg: '#fef3c7',
@@ -805,11 +805,11 @@ function getSkill(q) {
   }
   if (q.topic) {
     const topic = q.topic;
-    if (topic === 'Diversity of Living Things') return 'diversity';
-    if (topic === 'Materials') return 'materials';
-    if (topic === 'Magnets') return 'magnets';
-    if (topic === 'Life Cycles') return 'life cycles';
-    if (topic === 'Mixed Review') return 'mixed review';
+    if (topic === 'Plant Parts & Functions') return 'plant parts';
+    if (topic === 'Digestive System') return 'digestive system';
+    if (topic === 'Matter') return 'matter';
+    if (topic === 'Light') return 'light';
+    if (topic === 'Heat') return 'heat';
   }
   return q.section || q.topic || 'General';
 }
@@ -839,11 +839,11 @@ function getSkillFromKey(key, subject) {
     if (key === 'arithmetic') return 'arithmetic';
     if (key === 'word problems') return 'word problems';
   } else if (subject === 'science') {
-    if (key === 'Diversity of Living Things') return 'diversity';
-    if (key === 'Materials') return 'materials';
-    if (key === 'Magnets') return 'magnets';
-    if (key === 'Life Cycles') return 'life cycles';
-    if (key === 'Mixed Review') return 'mixed review';
+    if (key === 'Plant Parts & Functions') return 'plant parts';
+    if (key === 'Digestive System') return 'digestive system';
+    if (key === 'Matter') return 'matter';
+    if (key === 'Light') return 'light';
+    if (key === 'Heat') return 'heat';
   } else if (subject === 'malay') {
     if (key === 'Perbendaharaan Kata') return 'perbendaharaan kata';
     if (key === 'Tatabahasa') return 'tatabahasa';
@@ -1854,7 +1854,7 @@ function QuizScreen({ subject, onDone, onBack, difficulty, malayHintCountRef, pr
       return result.length ? result : generateQuiz(subject, 40);
     }
     if (subject === 'science') {
-      const topicOrder = ['Diversity of Living Things','Materials','Magnets','Life Cycles','Mixed Review'];
+      const topicOrder = ['Plant Parts & Functions', 'Digestive System', 'Matter', 'Light', 'Heat'];
       const result = [];
       topicOrder.forEach(tp => {
         const tqs = QB.science.filter(q => (q.topic || q.section) === tp);
@@ -3149,7 +3149,7 @@ function TopicSelectScreen({ subject, onSelect, onBack }) {
   const topics = {
     english: ['Grammar MCQ', 'Vocabulary', 'Visual Text', 'Grammar Cloze', 'Editing', 'Comprehension'],
     math: ['Section A: MCQ', 'Section B: Short Answer', 'Section C: Word Problems', 'Guess and Check'],
-    science: ['Diversity of Living Things', 'Materials', 'Magnets', 'Life Cycles', 'Mixed Review'],
+    science: ['Plant Parts & Functions', 'Digestive System', 'Matter', 'Light', 'Heat'],
     malay: ['Perbendaharaan Kata', 'Tatabahasa', 'Pemahaman', 'Isi Tempat Kosong'],
     gepmath: ['Number Patterns', 'Clever Problem Sums', 'Logic & Spatial', 'Mental Maths', 'Fractions & Measurement'],
   }[subject] || [];
@@ -3176,7 +3176,7 @@ function TopicSelectScreen({ subject, onSelect, onBack }) {
 
 function OpenEndedTopicSelectScreen({ subject, onSelect, onBack }) {
   const cfg = CFG[subject];
-  const topics = ['Diversity of Living Things', 'Materials', 'Magnets', 'Life Cycles'];
+  const topics = ['Plant Parts & Functions', 'Digestive System', 'Matter', 'Light', 'Heat'];
 
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: cfg.bg }}>
