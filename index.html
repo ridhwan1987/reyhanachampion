@@ -64,7 +64,7 @@ const CFG = {
 };
 const PARENT_PIN = '1234';
 const RC_PREFIX = 'rc2_';
-const PERFECT_REWARDS = { quiz: 2, drill: 0.5, lc: 0.5 };
+const PERFECT_REWARDS = { quiz: 2, drill: 0.5, lc: 0.5, flashcards: 0.25 };
 
 // ═══════════════════════════════════════════════════════════════
 // MATH: TEACH → LEARN → PRACTICE PANELS
@@ -120,14 +120,25 @@ const ENGLISH_TEACH = {
   },
   'Editing': {
     title: 'Editing', emoji: '🔍', color: '#1a2744', bg: '#f0f7ff',
-    tip: '💡 Check each underlined word: Is the spelling right? Is the tense right? Does it agree with the subject?',
+    tip: '💡 Look at the highlighted word in [brackets] and type the correct spelling or grammar fix!',
     concepts: [
-      { icon: '📝', label: 'Irregular Verbs', text: 'go→went, teach→taught, write→wrote, run→ran, see→saw. These don\'t follow the -ed rule!' },
-      { icon: '🧑‍🤝‍🧑', label: 'Subject Agreement', text: 'Tom AND his friend = plural → WERE (not was). The team = singular → IS.' },
-      { icon: '🔤', label: 'Spelling Rules', text: 'i before e except after c: receive, believe. Double consonant before -ing: running, sitting.' },
-      { icon: '⏰', label: 'Tense Consistency', text: 'If the story is in past tense, ALL verbs should be past. Don\'t mix tenses.' },
+      { icon: '📝', label: 'Irregular Verbs', text: 'go→went, teach→taught, write→wrote, buy→bought, eat→eaten. These don\'t follow the -ed rule!' },
+      { icon: '🧑‍🤝‍🧑', label: 'Subject Agreement', text: 'Tom AND his friend = plural → WERE (not was). Each / everyone / the number of = singular → IS/HAS.' },
+      { icon: '🔤', label: 'Spelling Traps', text: 'i before e except after c (believe, receive). Watch double letters: tomorrow, disappointed, necessary, embarrassed.' },
+      { icon: '⏰', label: 'Tense Consistency', text: 'Check the time clue (yesterday, every day, has/had) so your verb matches the sentence.' },
     ],
-    example: { q: 'Our teacher (D)teached us the names of plants. Which has an error?', steps: ['Teached = wrong! teach is irregular', 'teach → taught (past tense)', 'Correct: "Our teacher taught us..." ✓'] }
+    example: { q: 'Our teacher [teached] us the names of plants. Type the fix:', steps: ['"teached" is wrong — teach is irregular', 'Past tense of teach → taught', 'Type: taught ✓'] }
+  },
+  'Synthesis & Transformation': {
+    title: 'Synthesis & Transformation', emoji: '🔗', color: '#1a2744', bg: '#f0f7ff',
+    tip: '💡 Read BOTH sentences carefully, check the connector rule, and watch for tense & singular/plural changes!',
+    concepts: [
+      { icon: '🚫', label: 'No Double Connectors', text: 'Never use "Although" AND "but" together! Drop "if...not" when using "Unless".' },
+      { icon: '👥', label: 'Subject-Verb Rules', text: '"Both X and Y" → plural verb. "Neither X nor Y" → match the NEARER subject. "X, as well as Y" → match the FIRST subject.' },
+      { icon: '⚡', label: 'Connector Patterns', text: 'prefer X to Y (not than) · would rather X than Y · Despite + -ing/noun · too [adj] to [verb] · so [adj] that...' },
+      { icon: '💬', label: 'Reported Speech', text: 'Change pronouns (I→he/she, we→they) and shift tense back (am→was, can→could, yesterday→the previous day).' },
+    ],
+    example: { q: 'Ali does not like durians. Mei does not like durians. → Neither ___', steps: ['Drop "does not" (Neither is already negative)', 'Join: Neither Ali nor Mei', 'Nearer subject "Mei" is singular → likes durians ✓'] }
   },
   'Comprehension': {
     title: 'Comprehension', emoji: '📖', color: '#1a2744', bg: '#f0f7ff',
@@ -774,6 +785,7 @@ function getSkill(q) {
     if (section === 'Visual Text') return 'visual text';
     if (section === 'Grammar Cloze') return 'grammar cloze';
     if (section === 'Editing') return 'editing';
+    if (section === 'Synthesis & Transformation') return 'synthesis & transformation';
     if (section === 'Comprehension') return 'comprehension';
     if (section === 'Listening Comprehension') return 'listening comprehension';
     // Math sections - use tag for finer skill categorization
@@ -824,6 +836,7 @@ function getSkillFromKey(key, subject) {
     if (key === 'Visual Text') return 'visual text';
     if (key === 'Grammar Cloze') return 'grammar cloze';
     if (key === 'Editing') return 'editing';
+    if (key === 'Synthesis & Transformation') return 'synthesis & transformation';
     if (key === 'Comprehension') return 'comprehension';
     if (key === 'Listening Comprehension') return 'listening comprehension';
   } else if (subject === 'math') {
@@ -839,7 +852,14 @@ function getSkillFromKey(key, subject) {
     if (key === 'measurement') return 'measurement';
     if (key === 'money') return 'money';
     if (key === 'geometry') return 'geometry';
-    if (key === 'guess-check' || key === 'guess and check') return 'guess and check';
+    if (key === 'Whole Numbers & Factors') return 'numbers';
+    if (key === 'Fractions') return 'fractions';
+    if (key === 'Decimals') return 'decimals';
+    if (key === 'Area & Perimeter') return 'measurement';
+    if (key === 'Geometry (Angles, Symmetry & Nets)') return 'geometry';
+    if (key === 'Tables, Line Graphs & Pie Charts') return 'data';
+    if (key === 'Word Problems') return 'word problems';
+    if (key === 'guess-check' || key === 'guess and check' || key === 'Guess and Check') return 'guess and check';
     // Handle old coarse skills (for backward compatibility)
     if (key === 'arithmetic') return 'arithmetic';
     if (key === 'word problems') return 'word problems';
@@ -855,6 +875,7 @@ function getSkillFromKey(key, subject) {
     if (key === 'Pemahaman') return 'kefahaman';
     if (key === 'Isi Tempat Kosong') return 'isi tempat kosong';
     if (key === 'Pemahaman Mendengar') return 'pemahaman mendengar';
+    if (key === 'Imbuhan (Affixes)' || key === 'imbuhan') return 'imbuhan';
   } else if (subject === 'gepmath') {
     if (key === 'Number Patterns') return 'number patterns';
     if (key === 'Clever Problem Sums') return 'clever problem sums';
@@ -1003,11 +1024,49 @@ function addReward(subject, mode, breakdown) {
 function getFirebaseUrl() {
   return (localStorage.getItem(RC_PREFIX + 'firebase_url') || '').trim();
 }
-function textAnsMatch(user, ans) {
-  const u = String(user == null ? '' : user).trim().toLowerCase().replace(/[\s,$]/g, '');
-  const a = String(ans).toLowerCase().replace(/[\s,$]/g, '');
-  const nu = parseFloat(u), na = parseFloat(a);
-  return (!isNaN(nu) && !isNaN(na)) ? nu === na : u === a;
+function normalizeTextAns(s) {
+  return String(s == null ? '' : s)
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201C\u201D]/g, '"')
+    .trim()
+    .toLowerCase()
+    .replace(/[.!?]+$/g, '')
+    .replace(/\s*,\s*/g, ', ')
+    .replace(/\s+/g, ' ');
+}
+function textAnsMatch(user, ans, accept) {
+  const targets = [ans, ...(Array.isArray(accept) ? accept : [])].filter(x => x != null);
+  const uNumStr = String(user == null ? '' : user).trim().replace(/[\s,$]/g, '');
+  const uNorm = normalizeTextAns(user);
+  const numRe = /^-?\d+(\.\d+)?$/;
+  for (const t of targets) {
+    const tNumStr = String(t).trim().replace(/[\s,$]/g, '');
+    if (numRe.test(uNumStr) && numRe.test(tNumStr)) {
+      if (parseFloat(uNumStr) === parseFloat(tNumStr)) return true;
+    }
+    const tNorm = normalizeTextAns(t);
+    if (uNorm === tNorm) return true;
+    // Also tolerate missing/extra commas in multi-word sentence answers
+    if (tNorm.includes(' ') && uNorm.replace(/,/g, '').replace(/\s+/g, ' ') === tNorm.replace(/,/g, '').replace(/\s+/g, ' ')) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function claimFlashcardDailyReward() {
+  const today = new Date().toLocaleDateString('en-CA');
+  const lastDay = localStorage.getItem(RC_PREFIX + 'fc_reward_date') || '';
+  if (lastDay === today) return { awarded: false, amount: 0 };
+  const amount = PERFECT_REWARDS.flashcards || 0.25;
+  const wallet = getWallet();
+  wallet.earned = Math.round((wallet.earned + amount) * 100) / 100;
+  localStorage.setItem(RC_PREFIX + 'wallet', JSON.stringify(wallet));
+  const rewards = JSON.parse(localStorage.getItem(RC_PREFIX + 'rewards') || '[]');
+  rewards.push({ iso: new Date().toISOString(), date: new Date().toLocaleDateString('en-SG'), subject: 'malay', topic: 'Malay Flashcards', mode: 'flashcards', amount });
+  localStorage.setItem(RC_PREFIX + 'rewards', JSON.stringify(rewards));
+  localStorage.setItem(RC_PREFIX + 'fc_reward_date', today);
+  return { awarded: true, amount };
 }
 
 async function syncToFirebase() {
@@ -1021,7 +1080,9 @@ async function syncToFirebase() {
         results: getResults(),
         wallet: getWallet(),
         rewards: JSON.parse(localStorage.getItem(RC_PREFIX + 'rewards') || '[]'),
-        revision_queue: getRevisionQueue()
+        revision_queue: getRevisionQueue(),
+        flashcards_malay: JSON.parse(localStorage.getItem(RC_PREFIX + 'flashcards_malay') || '{}'),
+        fc_reward_date: localStorage.getItem(RC_PREFIX + 'fc_reward_date') || ''
       })
     });
   } catch(e) { console.warn('Firebase sync failed', e); }
@@ -1037,6 +1098,8 @@ async function loadFromFirebase() {
     if (data.wallet)  localStorage.setItem(RC_PREFIX + 'wallet',  JSON.stringify(data.wallet));
     if (data.rewards) localStorage.setItem(RC_PREFIX + 'rewards', JSON.stringify(data.rewards));
     if (data.revision_queue) localStorage.setItem(RC_PREFIX + 'revision_queue', JSON.stringify(data.revision_queue));
+    if (data.flashcards_malay) localStorage.setItem(RC_PREFIX + 'flashcards_malay', JSON.stringify(data.flashcards_malay));
+    if (data.fc_reward_date) localStorage.setItem(RC_PREFIX + 'fc_reward_date', data.fc_reward_date);
     return true;
   } catch(e) { console.warn('Firebase load failed', e); return false; }
 }
@@ -1424,7 +1487,7 @@ function SubjectSelectScreen({ subject, onMode, onBack }) {
             className="bg-white rounded-2xl p-6 shadow-md hover:shadow-lg transition-all hover:scale-105 active:scale-95">
             <div className="text-5xl mb-2">⚡</div>
             <h3 className="text-xl font-bold text-gray-800">Drill Mode</h3>
-            <p className="text-xs text-gray-500 mt-1">Master one topic until 20/20! Earn $0.50 for each perfect drill</p>
+            <p className="text-xs text-gray-500 mt-1">Practise one topic (20 Qs)! Earn $0.50 for 100% on your first try</p>
           </button>
           {(subject === 'english' || subject === 'malay') && (
             <button onClick={() => onMode('lc')}
@@ -1439,7 +1502,7 @@ function SubjectSelectScreen({ subject, onMode, onBack }) {
               className="bg-white rounded-2xl p-6 shadow-md hover:shadow-lg transition-all hover:scale-105 active:scale-95" style={{borderTop:'3px solid #d97706'}}>
               <div className="text-5xl mb-2">📇</div>
               <h3 className="text-xl font-bold text-gray-800">Flashcards</h3>
-              <p className="text-xs text-gray-500 mt-1">20 words a day — quiz words + everyday vocabulary</p>
+              <p className="text-xs text-gray-500 mt-1">20 words a day — earn $0.25/day when you complete a set!</p>
             </button>
           )}
           {subject === 'science' && (
@@ -1465,6 +1528,7 @@ function MalayFlashcardsScreen({ onBack, onHome }) {
   const [flipped, setFlipped] = useState(false);
   const [knownCount, setKnownCount] = useState(0);
   const [done, setDone] = useState(false);
+  const [rewardInfo, setRewardInfo] = useState(null);
 
   if (!session.length) {
     return (
@@ -1481,6 +1545,9 @@ function MalayFlashcardsScreen({ onBack, onHome }) {
     saveFlashcardRating(card.id, knewIt);
     if (knewIt) setKnownCount(c => c + 1);
     if (idx + 1 >= session.length) {
+      const r = claimFlashcardDailyReward();
+      setRewardInfo(r);
+      syncToFirebase();
       setDone(true);
     } else {
       setIdx(i => i + 1);
@@ -1491,10 +1558,18 @@ function MalayFlashcardsScreen({ onBack, onHome }) {
   if (done) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center" style={{ backgroundColor: '#fff7e6' }}>
+        {rewardInfo && rewardInfo.awarded && <Confetti />}
         <div className="text-6xl mb-4">🌙</div>
-        <h2 className="text-5xl font-bold text-gray-800 mb-2">Session Complete!</h2>
-        <p className="text-4xl text-gray-600 mb-6">You knew {knownCount} out of {session.length} words</p>
-        <button onClick={onHome} className="bg-orange-500 hover:bg-orange-600 text-white font-bold text-2xl py-3 px-8 rounded-xl">
+        <h2 className="text-4xl font-bold text-gray-800 mb-2">Session Complete!</h2>
+        <p className="text-2xl text-gray-600 mb-4">You knew {knownCount} out of {session.length} words</p>
+        {rewardInfo && rewardInfo.awarded ? (
+          <div className="mb-6 bg-yellow-100 border border-yellow-300 rounded-xl px-5 py-3">
+            <p className="text-base font-bold text-yellow-800">🎉 Daily Malay Flashcards done! +${rewardInfo.amount.toFixed(2)} to your wallet</p>
+          </div>
+        ) : (
+          <p className="text-sm text-amber-700 mb-6">Great extra practice! (Today's $0.25 daily bonus was already claimed.)</p>
+        )}
+        <button onClick={onHome} className="bg-orange-500 hover:bg-orange-600 text-white font-bold text-xl py-3 px-8 rounded-xl">
           🏠 Return to Home
         </button>
       </div>
@@ -1752,9 +1827,19 @@ function launchCoinPop() {
 
 function VisualTextPassage({ passage, cfg, isVisual }) {
   if (!isVisual) {
+    const raw = String(passage || '');
+    const hasBrackets = /\[[^\]]+\]/.test(raw);
     return (
       <div className="bg-white rounded-2xl p-4 shadow-sm border-l-4" style={{ borderColor: cfg.hdr }}>
-        <p className="text-xs text-gray-600 italic">{passage}</p>
+        <p className={hasBrackets ? "text-sm text-gray-800 leading-relaxed" : "text-xs text-gray-600 italic"}>
+          {hasBrackets
+            ? raw.split(/(\[[^\]]+\])/g).map((part, i) =>
+                part.startsWith('[') && part.endsWith(']')
+                  ? <mark key={i} className="bg-amber-200 text-red-700 font-bold px-1.5 py-0.5 rounded underline decoration-red-500">{part.slice(1, -1)}</mark>
+                  : <React.Fragment key={i}>{part}</React.Fragment>
+              )
+            : raw}
+        </p>
       </div>
     );
   }
@@ -1854,14 +1939,15 @@ function QuizScreen({ subject, onDone, onBack, difficulty, malayHintCountRef, pr
       return result;
     }
     if (subject === 'english') {
-      const sectionOrder = ['Grammar MCQ','Vocabulary','Visual Text','Grammar Cloze','Editing','Comprehension'];
+      const sectionOrder = ['Grammar MCQ','Vocabulary','Visual Text','Grammar Cloze','Editing','Synthesis & Transformation','Comprehension'];
+      const engN = {'Grammar MCQ':6,'Vocabulary':6,'Visual Text':5,'Grammar Cloze':6,'Editing':6,'Synthesis & Transformation':6,'Comprehension':5};
       const result = [];
       sectionOrder.forEach(sec => {
         const sqs = QB.english.filter(q => q.section === sec);
         const filtered = filterDiff(sqs);
         const pool = filtered.length >= 2 ? filtered : sqs.filter(q => !q.difficulty || q.difficulty === 'easy');
         const key = `af1_seen_english_${dk}_${sec.replace(/\W+/g,'_')}`;
-        pickNoRepeat(pool, 7, key).forEach(q => result.push({ ...q, shuffledOpts: q.opts ? shuffle(q.opts) : [] }));
+        pickNoRepeat(pool, engN[sec], key).forEach(q => result.push({ ...q, shuffledOpts: q.opts ? shuffle(q.opts) : [] }));
       });
       return result.length ? result : generateQuiz(subject, 40);
     }
@@ -1929,7 +2015,7 @@ function QuizScreen({ subject, onDone, onBack, difficulty, malayHintCountRef, pr
 
   function checkTextAnswer() {
     if (!inputVal.trim() || selected !== null) return;
-    const correct = textAnsMatch(inputVal, q.ans);
+    const correct = textAnsMatch(inputVal, q.ans, q.accept);
     setSel(inputVal.trim());
     answersRef.current = [...answersRef.current, { q, chosen: inputVal.trim(), correct, hintUsed: showHint, revealUsed: showMalayEng }];
     speakEncouragement(correct);
@@ -1988,7 +2074,7 @@ function QuizScreen({ subject, onDone, onBack, difficulty, malayHintCountRef, pr
   const pct = (idx / questions.length) * 100;
   const isCorrect = q.opts
     ? (selected === q.ans || (typeof q.ans === 'number' && q.opts[q.ans] === selected))
-    : (selected !== null && textAnsMatch(selected, q.ans));
+    : (selected !== null && textAnsMatch(selected, q.ans, q.accept));
 
   // Display label for text answers (e.g. "$ 26.40" or "7 cm")
   const answerDisplay = q.unitPre ? `${q.unitPre}${q.ans}` : q.unit ? `${q.ans} ${q.unit}` : q.ans;
@@ -2025,7 +2111,8 @@ function QuizScreen({ subject, onDone, onBack, difficulty, malayHintCountRef, pr
           </div>
         )}
         <div className="bg-white rounded-2xl p-5 shadow-sm">
-          <p className="text-base font-semibold text-gray-800 leading-relaxed">{q.q}</p>
+          {q.svg && <div className="mb-3 flex justify-center overflow-x-auto" dangerouslySetInnerHTML={{ __html: q.svg }} />}
+          <p className="text-base font-semibold text-gray-800 leading-relaxed whitespace-pre-line">{q.q}</p>
         </div>
 
         <div className="flex flex-col gap-3">
@@ -2057,7 +2144,7 @@ function QuizScreen({ subject, onDone, onBack, difficulty, malayHintCountRef, pr
                 onChange={e => setInputVal(e.target.value)}
                 onKeyDown={e => e.key === 'Enter' && selected === null && checkTextAnswer()}
                 disabled={selected !== null}
-                placeholder="Type number..."
+                placeholder={q.placeholder || (subject === 'english' || subject === 'malay' ? 'Type your answer...' : 'Type number...')}
                 className="flex-1 border-2 border-gray-300 rounded-xl p-4 text-base focus:outline-none focus:border-teal-500 bg-white"
               />
               {q.unit && (
@@ -2237,16 +2324,47 @@ function OpenEndedQuizScreen({ subject, topic, onDone, onBack }) {
 // ═══════════════════════════════════════════════════════════════
 // SCREEN: DRILL MODE
 // ═══════════════════════════════════════════════════════════════
-function DrillScreen({ subject, topic, onDone, onBack, onHome, isLC }) {
+const MATH_DRILL_TAG_MAP = {
+  'Whole Numbers & Factors': 'numbers',
+  'Fractions': 'fractions',
+  'Decimals': 'decimals',
+  'Area & Perimeter': 'measurement',
+  'Geometry (Angles, Symmetry & Nets)': 'geometry',
+  'Tables, Line Graphs & Pie Charts': 'data',
+  'Word Problems': 'laq',
+  'Guess and Check': 'guess-check',
+};
+
+function getDrillPool(subject, topic, drillDiff = 'all') {
+  const all = (QB[subject] || []).filter(q => {
+    if (subject === 'math' && MATH_DRILL_TAG_MAP[topic]) {
+      return q.tag === MATH_DRILL_TAG_MAP[topic];
+    }
+    if (subject === 'malay' && topic === 'Imbuhan (Affixes)') {
+      return q.tag === 'imbuhan';
+    }
+    return (q.topic || q.section) === topic;
+  });
+  if (!drillDiff || drillDiff === 'all') return all;
+  const byDiff = all.filter(q => {
+    if (subject === 'gepmath') {
+      if (drillDiff === 'easy') return !q.diff || q.diff === 1;
+      if (drillDiff === 'medium') return q.diff === 2;
+      return q.diff === 3;
+    }
+    if (drillDiff === 'easy') return !q.difficulty || q.difficulty === 'easy';
+    return q.difficulty === drillDiff;
+  });
+  return byDiff.length >= 6 ? byDiff : all;
+}
+
+function DrillScreen({ subject, topic, drillDiff = 'all', onDone, onBack, onHome, isLC }) {
+  const [startTime] = useState(() => Date.now());
   const [questions] = useState(() => {
-    // Exclude quiz-only questions from drill
-    const filtered = QB[subject].filter(q => {
-      if (subject === 'math' && topic === 'Guess and Check') {
-        return q.tag === 'guess-check' && (!q.pool || q.pool !== 'quiz');
-      }
-      return (q.topic || q.section) === topic && (!q.pool || q.pool !== 'quiz');
-    });
+    const filtered = getDrillPool(subject, topic, isLC ? 'all' : drillDiff);
     const dress = q => ({ ...q, shuffledOpts: q.opts ? shuffle(q.opts) : [], originalIdx: QB[subject].indexOf(q) });
+    const seenKey = `af1_seen_drill_${subject}_${isLC ? 'lc' : (drillDiff || 'all')}_${topic.replace(/\W+/g, '_')}`;
+    let seen = JSON.parse(localStorage.getItem(seenKey) || '[]');
     if (isLC) {
       // LC questions come in passage groups (all questions sharing the same
       // audio passage). Keep each group intact and contiguous so the
@@ -2256,7 +2374,14 @@ function DrillScreen({ subject, topic, onDone, onBack, onHome, isLC }) {
         if (!byPassage.has(q.passage)) byPassage.set(q.passage, []);
         byPassage.get(q.passage).push(q);
       });
-      const groups = shuffle([...byPassage.values()]);
+      let unseenGroups = [...byPassage.values()].filter(g => g.some(q => !seen.includes(q.id)));
+      const unseenTotal = unseenGroups.reduce((s, g) => s + g.length, 0);
+      if (unseenTotal < 20) {
+        seen = [];
+        unseenGroups = [...byPassage.values()];
+        localStorage.setItem(seenKey, '[]');
+      }
+      const groups = shuffle(unseenGroups);
       const picked = [];
       let total = 0;
       for (const g of groups) {
@@ -2264,9 +2389,29 @@ function DrillScreen({ subject, topic, onDone, onBack, onHome, isLC }) {
         picked.push(...shuffle(g));
         total += g.length;
       }
+      localStorage.setItem(seenKey, JSON.stringify([...seen, ...picked.map(q => q.id)]));
       return picked.map(dress);
     }
-    return shuffle(filtered).slice(0, 20).map(dress);
+    const targetN = Math.min(20, filtered.length);
+    let avail = filtered.filter(q => !seen.includes(q.id));
+    if (avail.length < targetN) {
+      seen = [];
+      avail = filtered;
+      localStorage.setItem(seenKey, '[]');
+    }
+    let picked = shuffle(avail).slice(0, targetN);
+    localStorage.setItem(seenKey, JSON.stringify([...seen, ...picked.map(q => q.id)]));
+    // Group passage-based English questions so consecutive questions share the same passage
+    if (subject === 'english' && picked.some(q => q.passage) && topic !== 'Editing') {
+      const byP = new Map();
+      picked.forEach(q => {
+        const k = q.passage || q.id;
+        if (!byP.has(k)) byP.set(k, []);
+        byP.get(k).push(q);
+      });
+      picked = [...byP.values()].flat();
+    }
+    return picked.map(dress);
   });
   const [queue, setQueue] = useState([...Array(questions.length).keys()]);
   const [idx, setIdx] = useState(0);
@@ -2276,6 +2421,7 @@ function DrillScreen({ subject, topic, onDone, onBack, onHome, isLC }) {
   const [playsLeft, setPlaysLeft] = useState(2);
   const [speaking, setSpeaking] = useState(false);
   const [lcCorrect, setLcCorrect] = useState(0);  // LC only: correct answers so far
+  const firstTryWrongRef = useRef(new Set());
   const lcAnswered = isLC ? questions.length - queue.length : 0; // questions answered so far
   const cfg = CFG[subject];
   const qIdx = queue[idx];
@@ -2345,13 +2491,21 @@ function DrillScreen({ subject, topic, onDone, onBack, onHome, isLC }) {
     }
   }
 
+  function isDrillSelectionCorrect(selVal, curQ) {
+    if (selVal === null || !curQ) return false;
+    return curQ.opts
+      ? (selVal === curQ.ans || (typeof curQ.ans === 'number' && curQ.opts[curQ.ans] === selVal))
+      : textAnsMatch(selVal, curQ.ans, curQ.accept);
+  }
+
   function pick(opt) {
     if (selected !== null) return;
     setSel(opt);
-    const isCorrect = opt === q.ans || (typeof q.ans === 'number' && q.opts[q.ans] === opt);
+    const isCorrect = isDrillSelectionCorrect(opt, q);
     speakEncouragement(isCorrect);
 
     if (!isCorrect) {
+      addToRevisionQueue(q.id, subject, getSkill(q), 'again', false, 'wrong');
       if (isLC) {
         // LC: show feedback 1.5s then move on — no retry, question answered once only
         setTimeout(() => {
@@ -2360,36 +2514,34 @@ function DrillScreen({ subject, topic, onDone, onBack, onHome, isLC }) {
           setQueue(newQueue); setIdx(0); setSel(null);
         }, 1500);
       } else {
-        // Regular drill: wrong answer goes to back of queue for retry
-        const newQueue = [...queue.slice(1), qIdx];
-        setQueue(newQueue); setIdx(0); setSel(null);
+        // Regular drill: record first-try miss and keep feedback visible until Continue is tapped
+        firstTryWrongRef.current.add(q.id);
       }
     }
   }
 
   function checkTextAnswer() {
     if (!inputVal.trim() || selected !== null) return;
-    const correct = textAnsMatch(inputVal, q.ans);
-    setSel(inputVal.trim());
+    const trimmed = inputVal.trim();
+    const correct = isDrillSelectionCorrect(trimmed, q);
+    setSel(trimmed);
     speakEncouragement(correct);
 
     if (!correct) {
-      // Move to back of queue if wrong
-      const newQueue = [...queue.slice(1), qIdx];
-      setQueue(newQueue);
-      setIdx(0);
-      setSel(null);
+      firstTryWrongRef.current.add(q.id);
+      addToRevisionQueue(q.id, subject, getSkill(q), 'again', false, 'wrong');
     }
   }
 
   function next() {
+    const mins = (Date.now() - startTime) / 60000;
     if (isLC) {
       // LC: correct answer confirmed, increment score then advance
       const newCorrect = lcCorrect + 1;
       setLcCorrect(newCorrect);
       const newQueue = queue.slice(1);
       if (newQueue.length === 0) {
-        onDone(newCorrect);  // all done — pass actual score
+        onDone(newCorrect, questions.length, mins);  // all done — pass actual score
       } else {
         maybeShowNextPassage(newQueue);
         setQueue(newQueue);
@@ -2398,16 +2550,25 @@ function DrillScreen({ subject, topic, onDone, onBack, onHome, isLC }) {
         setInputVal('');
       }
     } else {
-      // Regular drill: retry-until-perfect
-      if (queue.length === 1 && selected !== null) {
-        onDone(true);
-      } else if (selected !== null && queue.length > 1) {
-        setQueue(q => q.slice(1));
+      // Regular drill: advance if right; push to back of queue for retry if wrong
+      if (selected === null) return;
+      const wasRight = isDrillSelectionCorrect(selected, q);
+      if (!wasRight) {
+        const newQueue = [...queue.slice(1), qIdx];
+        setQueue(newQueue);
         setIdx(0);
         setSel(null);
         setInputVal('');
-      } else if (queue.length === 0) {
-        onDone(true);
+        return;
+      }
+      if (queue.length === 1) {
+        const firstTryScore = Math.max(0, questions.length - firstTryWrongRef.current.size);
+        onDone(firstTryScore, questions.length, mins);
+      } else {
+        setQueue(prev => prev.slice(1));
+        setIdx(0);
+        setSel(null);
+        setInputVal('');
       }
     }
   }
@@ -2415,7 +2576,7 @@ function DrillScreen({ subject, topic, onDone, onBack, onHome, isLC }) {
   // LC: also end when wrong-answer timeouts empty the queue
   React.useEffect(() => {
     if (isLC && !passagePage && queue.length === 0 && selected === null) {
-      onDone(lcCorrect);
+      onDone(lcCorrect, questions.length, (Date.now() - startTime) / 60000);
     }
   }, [queue.length]);
 
@@ -2458,7 +2619,7 @@ function DrillScreen({ subject, topic, onDone, onBack, onHome, isLC }) {
         <div className="flex-1">
           <div className="flex justify-between text-xs mb-1.5 text-white/80">
             <span>{isLC ? "🎧 Listening Comprehension" : cfg.emoji + " Drill: " + topic}</span>
-            <span>{isLC ? (lcAnswered + "/" + questions.length + " answered") : ((20 - queue.length) + "/20 correct")}</span>
+            <span>{isLC ? (lcAnswered + "/" + questions.length + " answered") : ((questions.length - queue.length) + "/" + questions.length + " mastered")}</span>
           </div>
           <div className="w-full bg-white/30 rounded-full h-2">
             <div className="bg-white h-2 rounded-full transition-all duration-500" style={{ width:`${pct}%` }} />
@@ -2479,12 +2640,16 @@ function DrillScreen({ subject, topic, onDone, onBack, onHome, isLC }) {
             </button>
           </div>
         )}
-        <div className="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1 rounded-full w-fit" style={{ backgroundColor: cfg.sky + '20', color: cfg.hdr }}>
-          {isLC ? (lcAnswered + "/" + questions.length + " — " + lcCorrect + " correct") : ((20 - queue.length) + "/20 Correct")}
+        <div className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full w-fit" style={{ backgroundColor: cfg.sky + '20', color: cfg.hdr }}>
+          <span>{isLC ? (lcAnswered + "/" + questions.length + " — " + lcCorrect + " correct") : ((questions.length - queue.length) + "/" + questions.length + " Mastered")}</span>
+          {!isLC && firstTryWrongRef.current.size > 0 && (
+            <span className="text-amber-700">· {firstTryWrongRef.current.size} to retry</span>
+          )}
         </div>
 
         <div className="bg-white rounded-2xl p-5 shadow-sm">
-          <p className="text-base font-semibold text-gray-800 leading-relaxed">{q.q}</p>
+          {q.svg && <div className="mb-3 flex justify-center overflow-x-auto" dangerouslySetInnerHTML={{ __html: q.svg }} />}
+          <p className="text-base font-semibold text-gray-800 leading-relaxed whitespace-pre-line">{q.q}</p>
         </div>
 
         <div className="flex flex-col gap-3">
@@ -2493,7 +2658,7 @@ function DrillScreen({ subject, topic, onDone, onBack, onHome, isLC }) {
             if (selected !== null) {
               const answerOpt = q.ans !== undefined ? (typeof q.ans === 'number' ? q.opts[q.ans] : q.ans) : q.opts[0];
               if (opt === answerOpt) cls = 'bg-green-50 border-2 border-green-500 text-green-800';
-              else if (opt === selected && opt !== answerOpt) cls = 'bg-red-50 border-2 border-red-400 text-red-700';
+              else if (opt === selected && opt !== answerOpt) cls = 'bg-red-50 border-2 border-red-400 text-red-700 shake';
               else cls = 'bg-white border-2 border-gray-200 text-gray-400 opacity-50';
             }
             return (
@@ -2516,7 +2681,7 @@ function DrillScreen({ subject, topic, onDone, onBack, onHome, isLC }) {
                 onChange={e => setInputVal(e.target.value)}
                 onKeyDown={e => e.key === 'Enter' && selected === null && checkTextAnswer()}
                 disabled={selected !== null}
-                placeholder="Type number..."
+                placeholder={q.placeholder || (subject === 'english' || subject === 'malay' ? 'Type your answer...' : 'Type number...')}
                 className="flex-1 border-2 border-gray-300 rounded-xl p-4 text-base focus:outline-none focus:border-teal-500 bg-white"
               />
               {q.unit && (
@@ -2534,21 +2699,32 @@ function DrillScreen({ subject, topic, onDone, onBack, onHome, isLC }) {
         </div>
 
         {selected !== null && (() => {
-          const drillAnsDisplay = q.unitPre ? `${q.unitPre}${q.ans}` : q.unit ? `${q.ans} ${q.unit}` : q.ans;
-          const isRight = q.opts
-            ? (selected === q.ans || (typeof q.ans === 'number' && q.opts[q.ans] === selected))
-            : textAnsMatch(selected, q.ans);
+          const drillAnsDisplay = q.opts
+            ? (typeof q.ans === 'number' ? q.opts[q.ans] : q.ans)
+            : (q.unitPre ? `${q.unitPre}${q.ans}` : q.unit ? `${q.ans} ${q.unit}` : q.ans);
+          const isRight = isDrillSelectionCorrect(selected, q);
           return (
             <div className={`rounded-xl p-4 pop ${isRight ? 'bg-green-50 border border-green-200' : 'bg-red-50 border border-red-200'}`}>
               <p className="font-semibold mb-1 text-sm">{isRight ? '✅ Correct!' : `❌ Answer: ${drillAnsDisplay}`}</p>
               {q.exp && <p className="text-xs text-gray-600" dangerouslySetInnerHTML={{ __html: q.exp }} />}
+              {!isRight && !isLC && <p className="text-[11px] text-red-600 mt-1.5 font-medium">Read the explanation — this question will come back later so you can nail it!</p>}
             </div>
           );
         })()}
 
-        {selected !== null && (
+        {selected !== null && !isLC && (() => {
+          const isRight = isDrillSelectionCorrect(selected, q);
+          return (
+            <button onClick={next} className={`${cfg.btn} text-white font-bold py-3 rounded-xl transition-all pop`}>
+              {!isRight
+                ? (queue.length === 1 ? 'Got it — Try Again ↻' : 'Got it — Retry Later →')
+                : (queue.length === 1 ? '✅ Finish Drill' : 'Continue →')}
+            </button>
+          );
+        })()}
+        {selected !== null && isLC && isDrillSelectionCorrect(selected, q) && (
           <button onClick={next} className={`${cfg.btn} text-white font-bold py-3 rounded-xl transition-all pop`}>
-            {queue.length === 1 ? '✅ Next (Final)' : 'Continue →'}
+            {queue.length === 1 ? '✅ See Results' : 'Continue →'}
           </button>
         )}
       </div>
@@ -3006,6 +3182,7 @@ function App() {
   const [topic, setTopic] = useState(null);
   const [result, setResult] = useState(null);
   const [difficulty, setDiff] = useState('easy');
+  const [drillDiff, setDrillDiff] = useState('all');
   const [recommendedQuestions, setRecommendedQuestions] = useState(null);
   const [practiceRevisionIds, setPracticeRevisionIds] = useState(null);
   const [guidedSkill, setGuidedSkill] = useState(null);
@@ -3075,10 +3252,10 @@ function App() {
     setScreen('result');
   }
 
-  function onDrillPerfect(score) {
-    const s = (mode === 'lc' && typeof score === 'number') ? score : 10;
-    const t = mode === 'lc' ? 20 : 10;
-    setResult({ score: s, total: t, breakdown: { [topic]: { correct: s, total: t } }, isLC: mode === 'lc' });
+  function onDrillPerfect(score, total, durationMin = null) {
+    const t = typeof total === 'number' && total > 0 ? total : 20;
+    const s = typeof score === 'number' ? score : t;
+    setResult({ score: s, total: t, breakdown: { [topic]: { correct: s, total: t } }, isLC: mode === 'lc', durationMin });
     setScreen('result');
   }
 
@@ -3116,13 +3293,13 @@ function App() {
         <SubjectSelectScreen subject={subject} onMode={onMode} onBack={() => setScreen('home')} />
       )}
       {screen === 'select-topic' && (
-        <TopicSelectScreen subject={subject} onSelect={onSelectTopic} onBack={() => setScreen('subject-select')} />
+        <TopicSelectScreen subject={subject} drillDiff={drillDiff} onDrillDiff={setDrillDiff} onSelect={onSelectTopic} onBack={() => setScreen('subject-select')} />
       )}
       {screen === 'select-openended-topic' && (
         <OpenEndedTopicSelectScreen subject={subject} onSelect={onSelectOpenEndedTopic} onBack={() => setScreen('subject-select')} />
       )}
       {screen === 'quiz' && <QuizScreen subject={subject} onDone={onDone} onBack={() => setScreen('home')} difficulty={difficulty} prebuiltQuestions={recommendedQuestions} />}
-      {screen === 'drill' && <DrillScreen subject={subject} topic={topic} onDone={onDrillPerfect} onBack={() => mode === 'lc' ? setScreen('subject-select') : setScreen('select-topic')} onHome={() => setScreen('home')} isLC={mode === 'lc'} />}
+      {screen === 'drill' && <DrillScreen subject={subject} topic={topic} drillDiff={drillDiff} onDone={onDrillPerfect} onBack={() => mode === 'lc' ? setScreen('subject-select') : setScreen('select-topic')} onHome={() => setScreen('home')} isLC={mode === 'lc'} />}
       {screen === 'openended' && <OpenEndedQuizScreen subject={subject} topic={topic} onDone={onDone} onBack={() => setScreen('home')} />}
       {screen === 'flashcards' && <MalayFlashcardsScreen onBack={() => setScreen('subject-select')} onHome={() => setScreen('home')} />}
       {screen === 'result' && result && (
@@ -3150,15 +3327,31 @@ function App() {
   );
 }
 
-function TopicSelectScreen({ subject, onSelect, onBack }) {
+function TopicSelectScreen({ subject, drillDiff = 'all', onDrillDiff, onSelect, onBack }) {
   const cfg = CFG[subject];
   const topics = {
-    english: ['Grammar MCQ', 'Vocabulary', 'Visual Text', 'Grammar Cloze', 'Editing', 'Comprehension'],
-    math: ['Section A: MCQ', 'Section B: Short Answer', 'Section C: Word Problems', 'Guess and Check'],
+    english: ['Grammar MCQ', 'Vocabulary', 'Visual Text', 'Grammar Cloze', 'Editing', 'Synthesis & Transformation', 'Comprehension'],
+    math: [
+      'Whole Numbers & Factors',
+      'Fractions',
+      'Decimals',
+      'Area & Perimeter',
+      'Geometry (Angles, Symmetry & Nets)',
+      'Tables, Line Graphs & Pie Charts',
+      'Word Problems',
+      'Guess and Check',
+    ],
     science: ['Plant Parts & Functions', 'Digestive System', 'Matter', 'Light', 'Heat'],
-    malay: ['Perbendaharaan Kata', 'Tatabahasa', 'Pemahaman', 'Isi Tempat Kosong'],
+    malay: ['Perbendaharaan Kata', 'Tatabahasa', 'Imbuhan (Affixes)', 'Pemahaman', 'Isi Tempat Kosong'],
     gepmath: ['Number Patterns', 'Clever Problem Sums', 'Logic & Spatial', 'Mental Maths', 'Fractions & Measurement'],
   }[subject] || [];
+
+  const diffOpts = [
+    { id: 'all', label: '✨ All Levels' },
+    { id: 'easy', label: '🟢 Easy' },
+    { id: 'medium', label: '🟡 Medium' },
+    { id: 'hard', label: '🔴 Hard' },
+  ];
 
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: cfg.bg }}>
@@ -3168,13 +3361,33 @@ function TopicSelectScreen({ subject, onSelect, onBack }) {
       </div>
 
       <div className="flex-1 p-6 max-w-lg mx-auto w-full space-y-3">
-        {topics.map(t => (
-          <button key={t} onClick={() => onSelect(t)}
-            className="w-full bg-white rounded-2xl p-4 shadow hover:shadow-md transition-all text-left font-semibold text-gray-800 hover:scale-105 active:scale-95"
-            style={{ borderLeft: `4px solid ${cfg.hdr}` }}>
-            {t}
-          </button>
-        ))}
+        <div className="bg-white/90 rounded-2xl p-3 shadow-sm">
+          <p className="text-xs font-semibold text-gray-500 mb-2">Difficulty level:</p>
+          <div className="grid grid-cols-4 gap-1.5">
+            {diffOpts.map(d => (
+              <button key={d.id} onClick={() => onDrillDiff && onDrillDiff(d.id)}
+                className={`py-2 px-1.5 rounded-xl text-xs font-bold transition-all ${
+                  drillDiff === d.id
+                    ? 'text-white shadow-sm'
+                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                }`}
+                style={drillDiff === d.id ? { backgroundColor: cfg.hdr } : undefined}>
+                {d.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        {topics.map(t => {
+          const count = getDrillPool(subject, t, drillDiff).length;
+          return (
+            <button key={t} onClick={() => onSelect(t)}
+              className="w-full bg-white rounded-2xl p-4 shadow hover:shadow-md transition-all text-left font-semibold text-gray-800 hover:scale-[1.02] active:scale-95 flex items-center justify-between gap-2"
+              style={{ borderLeft: `4px solid ${cfg.hdr}` }}>
+              <span>{t}</span>
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-gray-100 text-gray-500 flex-shrink-0">{count} Qs</span>
+            </button>
+          );
+        })}
       </div>
     </div>
   );
