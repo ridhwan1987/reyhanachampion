@@ -1069,11 +1069,75 @@ function claimFlashcardDailyReward() {
   return { awarded: true, amount };
 }
 
+const FIREBASE_WEB_API_KEY = 'AIzaSyAdUc9Hc64Ps6pwkKALNwXBFZ6w0F4UWm8';
+
+async function getFirebaseAuthToken(forceRefresh = false) {
+  const cacheKey = RC_PREFIX + 'fb_auth';
+  let cached = null;
+  try { cached = JSON.parse(localStorage.getItem(cacheKey) || 'null'); } catch(_) {}
+  const now = Date.now();
+  if (!forceRefresh && cached && cached.idToken && cached.expiresAt && now < cached.expiresAt - 120000) {
+    return cached.idToken;
+  }
+  // Try refreshing existing anonymous session first
+  if (cached && cached.refreshToken) {
+    try {
+      const r = await fetch(`https://securetoken.googleapis.com/v1/token?key=${FIREBASE_WEB_API_KEY}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(cached.refreshToken)}`
+      });
+      if (r.ok) {
+        const d = await r.json();
+        const next = {
+          idToken: d.id_token,
+          refreshToken: d.refresh_token,
+          expiresAt: now + (parseInt(d.expires_in || '3600', 10) * 1000)
+        };
+        localStorage.setItem(cacheKey, JSON.stringify(next));
+        return next.idToken;
+      }
+    } catch(_) {}
+  }
+  // Fall back to fresh silent anonymous sign-in
+  try {
+    const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${FIREBASE_WEB_API_KEY}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ returnSecureToken: true })
+    });
+    if (r.ok) {
+      const d = await r.json();
+      const next = {
+        idToken: d.idToken,
+        refreshToken: d.refreshToken,
+        expiresAt: now + (parseInt(d.expiresIn || '3600', 10) * 1000)
+      };
+      localStorage.setItem(cacheKey, JSON.stringify(next));
+      return next.idToken;
+    }
+  } catch(e) { console.warn('Firebase anonymous auth failed', e); }
+  return null;
+}
+
+async function firebaseFetch(url, options = {}) {
+  const clean = url.replace(/\/$/, '') + '/rc_data.json';
+  const useAuth = clean.includes('reyhana-quiz-default-rtdb');
+  if (!useAuth) return fetch(clean, options);
+  let token = await getFirebaseAuthToken(false);
+  let res = await fetch(token ? `${clean}?auth=${encodeURIComponent(token)}` : clean, options);
+  if (res.status === 401) {
+    token = await getFirebaseAuthToken(true);
+    if (token) res = await fetch(`${clean}?auth=${encodeURIComponent(token)}`, options);
+  }
+  return res;
+}
+
 async function syncToFirebase() {
   const url = getFirebaseUrl();
   if (!url) return;
   try {
-    await fetch(url.replace(/\/$/, '') + '/rc_data.json', {
+    await firebaseFetch(url, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -1091,9 +1155,10 @@ async function loadFromFirebase() {
   const url = getFirebaseUrl();
   if (!url) return false;
   try {
-    const res = await fetch(url.replace(/\/$/, '') + '/rc_data.json');
+    const res = await firebaseFetch(url);
+    if (!res.ok) return false;
     const data = await res.json();
-    if (!data) return false;
+    if (!data || data.error) return false;
     if (data.results) localStorage.setItem(RC_PREFIX + 'results', JSON.stringify(data.results));
     if (data.wallet)  localStorage.setItem(RC_PREFIX + 'wallet',  JSON.stringify(data.wallet));
     if (data.rewards) localStorage.setItem(RC_PREFIX + 'rewards', JSON.stringify(data.rewards));
